@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vqe-ising"
+version = "0.1.0"
+description = "Variational Quantum Eigensolver (VQE) in Qiskit for the 1D Transverse-Field Ising Model."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "qiskit>=1.2.0",
+    "qiskit-aer>=0.15.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+vqe-ising = "vqe_ising.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
