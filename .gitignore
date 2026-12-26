@@ -9,3 +9,6 @@ build/
 .pytest_cache/
 results/
 .DS_Store
+!results/
+results/*
+!results/*.png
